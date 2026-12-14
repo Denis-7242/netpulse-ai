@@ -3,6 +3,7 @@ Never report results from this data as real findings."""
 import numpy as np
 import pandas as pd
 from netpulse import config as C
+from netpulse.features.labels import label_condition
 
 
 def make_synthetic(days=30, freq="5min", seed=42):
@@ -10,7 +11,7 @@ def make_synthetic(days=30, freq="5min", seed=42):
     t = pd.date_range("2026-01-01", periods=int(days * 24 * 60 / 5), freq=freq)
     hour = np.asarray(t.hour + t.minute / 60, dtype=float)
     load = 0.5 + 0.35 * np.sin((hour - 9) / 24 * 2 * np.pi) ** 2
-    load = load * np.where(np.asarray(t.dayofweek) >= 5, 0.6, 1.0) + rng.normal(0, 0.04, len(t))
+    load = load * np.where(np.asarray(t.day_of_week) >= 5, 0.6, 1.0) + rng.normal(0, 0.04, len(t))
     load = np.clip(load, 0.05, 1.0)
 
     # congestion episodes: load spikes then decays
@@ -35,9 +36,3 @@ def make_synthetic(days=30, freq="5min", seed=42):
                        "bandwidth_util_pct": util, C.ANOMALY_LABEL: anomaly})
     df[C.CONDITION_LABEL] = label_condition(df)
     return df
-
-
-def label_condition(df):
-    poor = (df.latency_ms > C.FAIR_MAX_LATENCY) | (df.packet_loss_pct > C.FAIR_MAX_LOSS)
-    good = (df.latency_ms <= C.GOOD_MAX_LATENCY) & (df.packet_loss_pct <= C.GOOD_MAX_LOSS)
-    return np.where(poor, "Poor", np.where(good, "Good", "Fair"))

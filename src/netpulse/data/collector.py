@@ -14,9 +14,11 @@ TIME_RE = re.compile(r"time[=<]\s*([\d.]+)\s*ms", re.IGNORECASE)
 
 def parse_ping(output: str, sent: int):
     """Return (avg_latency_ms, jitter_ms, loss_pct) from raw ping output."""
-    times = [float(t) for t in TIME_RE.findall(output)]
-    received = len(times)
-    loss = 100.0 * (sent - received) / sent
+    # Duplicate replies ("DUP!") appear on unstable links; counting them would give NEGATIVE packet loss.
+    clean_lines = [ln for ln in output.splitlines() if "DUP" not in ln.upper()]
+    times = [float(t) for t in TIME_RE.findall("\n".join(clean_lines))]
+    received = min(len(times), sent)
+    loss = max(0.0, 100.0 * (sent - received) / sent)
     if not times:
         return None, None, 100.0
     jitter = statistics.pstdev(times) if len(times) > 1 else 0.0

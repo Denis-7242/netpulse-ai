@@ -1,0 +1,13 @@
+task,model,MAE,RMSE,R2,train_s,accuracy,macro_F1,Poor_precision,Poor_recall,flagged_pct,agreement_with_IF,dry_run,train_rows
+Latency prediction,Naive (latency now),44.956352688327854,74.92033870976945,-0.7782263175729949,0.0,,,,,,,False,333
+Latency prediction,Random Forest,106.86995262161177,141.85667046465775,-5.375101353661244,0.4,,,,,,,False,333
+Latency prediction,XGBoost,124.43727777265687,145.75625910205773,-5.730417359299601,0.5,,,,,,,False,333
+Latency prediction,Random Forest (change),58.525352910243846,76.53109188461838,-0.855510380462668,0.3,,,,,,,False,333
+Latency prediction,XGBoost (change),72.97952061468217,98.15032345333314,-2.0519052023561204,0.5,,,,,,,False,333
+Latency prediction,LSTM,140.30971133775384,143.97929763464185,-5.567312321461538,1.4,,,,,,,False,333
+Latency prediction,LSTM (change),44.943935049527525,74.57163866493694,-0.7617121206542476,0.1,,,,,,,False,333
+Future condition,Naive (condition now),,,,0.0,0.6428571428571429,0.6212626262626263,0.7222222222222222,0.6666666666666666,,,False,333
+Future condition,Random Forest,,,,0.6,0.4857142857142857,0.38020849131960244,0.5952380952380952,0.6410256410256411,,,False,333
+Future condition,SVM,,,,0.0,0.5714285714285714,0.3958333333333333,0.5789473684210527,0.8461538461538461,,,False,333
+Anomaly detection,Isolation Forest,,,,,,,,,0.0,,False,333
+Anomaly detection,Autoencoder,,,,,,,,,10.0,0.0,False,333
