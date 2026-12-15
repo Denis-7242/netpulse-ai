@@ -1,4 +1,3 @@
-"""NetPulse AI dashboard.  Run:  streamlit run app/streamlit_app.py"""
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go

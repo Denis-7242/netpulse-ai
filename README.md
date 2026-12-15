@@ -4,7 +4,7 @@
 NetPulse AI learns how a network normally behaves, forecasts problems before users feel them,
 flags unusual behaviour, and turns the results into plain-language alerts and recommendations.
 
-**Group 1:** Kituu Nancy Nzambi · Lewis Mwamgi Mbage · Mwenda Denis Murithi · Edna Musau Muthoki
+**contributors:** Kituu Nancy Nzambi · Lewis Mwamgi Mbage · Mwenda Denis Murithi · Edna Musau Muthoki
 
 ---
 
