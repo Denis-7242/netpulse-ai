@@ -47,7 +47,7 @@ Key design decisions (all explained in the report):
 Requires Python 3.10+ and the `ping` command (standard on Linux, macOS and Windows).
 
 ```bash
-git clone <your-repo-url> && cd netpulse-ai
+git clone https://github.com/Denis-7242/netpulse-ai && cd netpulse-ai
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -210,5 +210,3 @@ Roles are in [`docs/ROLES.md`](docs/ROLES.md); the branch and pull-request routi
 (`.gitignore` already excludes data and models).
 
 
-
-streamlit run app/streamlit_app.py
